@@ -12,6 +12,7 @@
     const regUrl = isFile ? 'registration.html' : '/registration';
     const counselUrl = isFile ? 'counselling.html' : '/counselling';
     const choiceUrl = isFile ? 'choice-filling.html' : '/choice-filling';
+    const choiceLockingUrl = isFile ? 'choice-locking.html' : '/choice-locking';
     const allotUrl = isFile ? 'seat-allotment.html' : '/seat-allotment';
     const collegesUrl = isFile ? 'colleges.html' : '/colleges';
     const eligUrl = isFile ? 'eligibility.html' : '/eligibility';
@@ -35,6 +36,7 @@
         if (path.includes('reservation')) return 'reservation';
         if (path.includes('registration')) return 'registration';
         if (path.includes('counselling')) return 'counselling';
+        if (path.includes('choice-locking')) return 'choice-locking';
         if (path.includes('choice')) return 'choice';
         if (path.includes('eligibility')) return 'eligibility';
         if (path.includes('cutoff')) return 'cutoff';
@@ -48,7 +50,7 @@
 
     // Generate Common Navbar HTML with Grouped Dropdown Navigation
     function getNavbarHTML(page) {
-        const isCounsellingActive = ['counselling', 'registration', 'choice', 'allotment'].includes(page);
+        const isCounsellingActive = ['counselling', 'registration', 'choice', 'choice-locking', 'allotment'].includes(page);
         const isCollegesActive = ['colleges', 'cutoff'].includes(page);
         const isRulesActive = ['eligibility', 'reservation', 'documents'].includes(page);
 
@@ -77,6 +79,9 @@
                         </a>
                         <a href="${choiceUrl}" class="dropdown-item ${page === 'choice' ? 'active' : ''}">
                             <i class="fas fa-list-check"></i> Choice Filling &amp; Locking
+                        </a>
+                        <a href="${choiceLockingUrl}" class="dropdown-item ${page === 'choice-locking' ? 'active' : ''}">
+                            <i class="fas fa-lock"></i> Choice Locking Guide
                         </a>
                         <a href="${allotUrl}" class="dropdown-item ${page === 'allotment' ? 'active' : ''}">
                             <i class="fas fa-chair"></i> Seat Allotment &amp; Upward
